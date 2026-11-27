@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Product Catalog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Online Store</h1>
+    <button id="cartBtn" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <div class="filters-bar">
+    <input type="text" id="searchInput" placeholder="Search product..." oninput="applyFilters()">
+
+    <select id="categorySelect" onchange="applyFilters()">
+      <option value="all">All Categories</option>
+    </select>
+
+    <select id="sortSelect" onchange="applyFilters()">
+      <option value="default">Default Sort</option>
+      <option value="low-high">Price: Low to High</option>
+      <option value="high-low">Price: High to Low</option>
+      <option value="a-z">Title: A to Z</option>
+    </select>
+  </div>
+
+  <p id="statusMsg" class="status-text">Loading products...</p>
+
+  <div id="productContainer" class="products-container"></div>
+
+  <div class="load-more-area">
+    <button id="loadMoreBtn" onclick="loadMore()" style="display: none;">Load More</button>
+  </div>
+
+  <div id="cartSection" class="cart-panel" style="display: none;">
+    <h2>Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <div class="cart-summary">
+      <p>Total Items: <span id="cartTotalItems">0</span></p>
+      <p>Total Amount: $<span id="cartTotalPrice">0.00</span></p>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Checkout</button>
+    <button class="btn-close" onclick="toggleCart()">Close Cart</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
